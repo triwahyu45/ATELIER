@@ -1,6 +1,6 @@
 ---
 name: ATELIER
-description: Headless Blender 4.5+ 3D PBR, bpy Python scripting, and physics-driven cinema studio combining Persistent Virtual Studio .blend sets (moody softbox + shallow DoF), CAD-to-Blender PBR cutaway shading (from FORGE STEP/OBJ/glTF), Python/NumPy-to-bpy 60fps trajectory animation, and transparent render handoff to STUDIO/DIRECTOR.
+description: Headless Blender 4.5+ 3D PBR & bpy Python cinema studio — virtual softbox sets, CAD-to-Blender cutaway shading (FORGE), 60fps NumPy trajectories, & STUDIO/DIRECTOR handoff.
 ---
 
 # Atelier — Headless Blender 4.5+ PBR & `bpy` Studio
