@@ -1,6 +1,8 @@
 ---
-name: ATELIER
-description: Headless Blender 4.5+ 3D PBR & bpy Python cinema studio — virtual softbox sets, CAD-to-Blender cutaway shading (FORGE), 60fps NumPy trajectories, & STUDIO/DIRECTOR handoff.
+name: atelier
+description: Headless Blender 4.5+/5.x 3D PBR & bpy Python cinema studio for virtual softbox sets, CAD-to-Blender cutaway/exploded shading, and 60fps NumPy trajectories. Use when rendering photorealistic PBR 3D scenes or CAD animations in Blender. Do NOT use for parametric CAD modeling (use forge) or real-time browser Three.js apps (use prism).
+license: MIT
+compatibility: Windows/Linux/macOS with Blender 4.5+ / 5.x (BLENDER_BIN) or Python bpy
 ---
 
 # Atelier — Headless Blender 4.5+ PBR & `bpy` Studio
@@ -9,12 +11,13 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
 
 ---
 
-## Verified Local CLI Path & 3D Triangle
+## Verified Local CLI Path & Blender 4.5 / 5.x Portability
 
-- **Blender 4.5+ Headless CLI**:
+- **Portable Headless CLI** (set `$BLENDER_BIN` or `blender` on `PATH`, or use `pip install bpy` in CI):
   ```powershell
-  & "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python render_scene.py
+  & ($env:BLENDER_BIN ?? "blender") --background --python scripts/render_scene.py -- --preview --out preview.png
   ```
+- **Blender 5.0+ API Guardrail**: Always animate via `obj.keyframe_insert(...)` — avoid legacy `action.fcurves` (removed in Blender 5.0 layered actions).
 - **3D Production Triangle**:
   1. **`FORGE`** (FreeCAD): Author exact mechanical/cutaway parts & export watertight `.obj` / `.glb` / `.stl`.
   2. **`ATELIER`** (Blender `bpy`): Pick/fetch CC0 `.glb`/HDRIs via `kura` MCP (`KURA`), load into **1 Persistent Virtual Studio Set**, apply PBR materials (anisotropic copper, matte rubber, glass/water), rig `f/2.8` shallow DoF + top softbox lighting, import `Python/NumPy` 60fps JSON trajectories, render Cycles/EEVEE frames, and register any newly exported `.glb` props back into `KURA` (`save_asset` / `revise_asset`).
