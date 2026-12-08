@@ -28,6 +28,7 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
 ## Core Workflows (`references/bpy-studio-and-physics.md`)
 
 - **Persistent Virtual Studio Workbench**: Build once, swap only the hero prop collection per episode (`STUDIO-BENCH` moody studio or workshop pegboard).
+- **8-Stage Pure-Code World-Building (`01_model` -> `08_rain`)**: Zero-download procedural architecture, `Pillow` baked decals, layered dusk/practical lighting, `Principled Volume` god-rays, glossy simulated puddle sheets, hybrid `bpy` hero acting, & 24fps breakdown wipes.
 - **Physics-First `NumPy -> bpy` Keyframing**: Drive object transforms, joint rotations, and shader emissions from `Python/NumPy` simulation JSON at `24/30/60 fps`.
 - **Transparent / Pass Handoff**: Render `RGBA` PNG sequences (`film_transparent = True`) or clean MP4 plates for 2D HUD overlay in Remotion/FFmpeg.
 
