@@ -1,0 +1,47 @@
+{
+  "skill_name": "atelier",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Buat skrip Python bpy untuk merender model CAD cutaway di Blender 4.5+/5.x mode headless (--background) dengan material PBR tembaga/kaca, virtual softbox lighting, dan kamera f/2.8.",
+      "expected_trigger": "atelier"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Import file .glb hasil CAD ke Persistent Virtual Studio Set di Blender Cycles, jalankan animasi lintasan 60fps dari JSON NumPy memakai keyframe_insert, lalu render preview PNG.",
+      "expected_trigger": "atelier"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Render exploded-view photorealistic 3D di Blender headless via bpy dan pastikan kompatibel dengan Blender 5.0+ tanpa memakai legacy action.fcurves.",
+      "expected_trigger": "atelier"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Modelkan part mekanik parametrik dan assembly gearbox di FreeCAD 1.1 / Inventor lalu export file STEP dengan cek interference.",
+      "expected_alternatives": [
+        "forge",
+        "cad"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Bangun halaman web showroom 3D interaktif real-time di browser memakai Three.js dengan orbit kamera dan tombol UI HTML.",
+      "expected_alternatives": [
+        "prism"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan perintah headless CLI Blender di ATELIER dan guardrail API wajib untuk Blender 5.0+.",
+      "expected_output": "Menjalankan Blender headless dengan blender --background --python scripts/render_scene.py -- --preview --out preview.png (atau BLENDER_BIN/pip install bpy), dan wajib menganimasikan lewat obj.keyframe_insert(...) serta menghindari legacy action.fcurves yang dihapus di Blender 5.0."
+    }
+  ]
+}
