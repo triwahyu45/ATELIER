@@ -1,6 +1,6 @@
 # ATELIER — Headless Blender 4.5+ PBR & `bpy` Studio
 
-![ATELIER Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_atelier.jpg)
+![ATELIER preview](social-preview.jpg)
 
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Automates Blender 4.5+ via headless `--background --python` (`bpy`) for Persistent Virtual Studio sets, CAD-to-Blender PBR cutaway renders, and `Python/NumPy`-driven 60fps physics animations.
 
