@@ -40,3 +40,7 @@ git clone https://github.com/triwahyu45/ATELIER.git ~/.claude/skills/ATELIER
 ## When to Trigger / Search Keywords
 
 `atelier`, `blender`, `bpy`, `cycles`, `eevee`, `pbr`, `3d studio`, `cutaway`, `numpy to blender`, `shallow dof`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
