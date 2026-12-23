@@ -18,6 +18,12 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
   & ($env:BLENDER_BIN ?? "blender") --background --python scripts/render_scene.py -- --preview --out preview.png
   ```
 - **Blender 5.0+ API Guardrail**: Always animate via `obj.keyframe_insert(...)` — avoid legacy `action.fcurves` (removed in Blender 5.0 layered actions).
+- **Blender 5.x Verified Gotchas**:
+  - Use `scene.compositing_node_group`; `CompositorNodeGlare` menu inputs use **Title Case** (`Type="Bloom"`, `Quality="High"`); `CompositorNodeAlphaOver` uses named sockets (`"Background"`, `"Foreground"`, `"Factor"`).
+  - For image sequences, always set `image_user.frame_offset = start_frame - 1` so scene frame `f` maps 1:1 to `<prefix>_<f>.png`.
+  - Replace removed `bmesh.ops.bisect_plane(..., use_fill=True)` with `bmesh.ops.edgeloop_fill` on `res["geom_cut"]`.
+  - Split **2 View Layers** (`PropsVL` realistic PBR + shallow DoF, zero bloom; `TextVL` solid beveled 3D typography / emissive accents with selective Bloom) so realistic props stay crisp instead of hazy.
+  - Never generate unrequested AI photos when pure 3D/typography is requested; keep animated UI readouts (ECG, clock, compass) physically faithful (continuous/monotonic values, no spoiler cues).
 - **3D Production Triangle**:
   1. **`FORGE`** (FreeCAD): Author exact mechanical/cutaway parts & export watertight `.obj` / `.glb` / `.stl`.
   2. **`ATELIER`** (Blender `bpy`): Pick/fetch CC0 `.glb`/HDRIs via `kura` MCP (`KURA`), load into **1 Persistent Virtual Studio Set**, apply PBR materials (anisotropic copper, matte rubber, glass/water), rig `f/2.8` shallow DoF + top softbox lighting, import `Python/NumPy` 60fps JSON trajectories, render Cycles/EEVEE frames, and register any newly exported `.glb` props back into `KURA` (`save_asset` / `revise_asset`).
@@ -38,8 +44,10 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
 Before running any full multi-frame animation render:
-1. Render **1–2 low-sample preview frames** (`samples=32`, `resolution_percentage=50`) and inspect them visually via `read_file` for framing, DoF focus, clipped geometry, and lighting contrast.
-2. Fix any defect in the `bpy` script before launching the full production render.
+1. Render **1–2 low-sample preview frames** (`samples=16..32`, `resolution_percentage=50..60`) and inspect them visually via `read_file` for framing, DoF focus, clipped geometry, and lighting contrast.
+2. For **hand-prop or close-contact rigged shots**, render **front + 2 opposing 3/4 debug angles** AND print evaluated mesh penetration count (`== 0` inside prop bounds) — never declare contact clean from front-only or bone-tail checks alone (see `references/bpy-studio-and-physics.md` §6).
+3. Fix any defect in the `bpy` script before launching the full production render.
+4. Redirect verbose full-animation stdout to a task-local log file (`*> debug/render.log`), delete temporary debug scripts/angles after QA, and re-verify a contact sheet extracted **directly from the final MP4**.
 
 Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
 

@@ -92,3 +92,31 @@ Build complex architectural/street environments purely in `bpy` Python with zero
 ### Hybrid Hero-Acting & 24fps Cinematic Breakdown Rules
 - **Hybrid Asset Boundary:** Keep 95%+ of architecture, props, signage, and water pure procedural code; import external rigged assets strictly for complex organic hero acting (e.g., birds/characters) and drive takeoff timing, pose blending, and Bezier flight curves in `bpy` (`obj.keyframe_insert(...)`, Blender 5.0+ safe).
 - **24fps Camera & Breakdown Wipes:** Use an eye-level moderate telephoto lens (`50–85mm`) for straight verticals and a slow forward dolly push-in, cutting cleanly via rapid motion-blurred whip-zooms (`135–200mm+` telephoto compression) to hero action and back. Render identical-camera stage passes (`01/08`..`08/08`) and reveal them with thin glowing diagonal wipe masks plus stage/node/light telemetry pills.
+
+---
+
+## 6. VRoid / glTF Hand-Prop Rigging & Collision-Free Grip
+
+Verified workflow for reusing local rigged `.glb` hands/sleeves holding props (phones, tools, compasses) without broken joints or clipping:
+
+1. **Weld Seams Before Subsurf (Never `SMOOTH`):**
+   - Run `bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0008)` before adding `SUBSURF (levels=1)`.
+   - **Never** add a `SMOOTH` modifier to unmerged glTF UV islands (cracks wrists/thumbs/sleeves open). Avoid `recalc_face_normals` if it pinches fingernail topology under Subsurf.
+2. **Center Pivot BEFORE Scaling/Rotating:**
+   - Multiply `Matrix.Translation(-hand_pivot)` on the right of `arm.matrix_local` so shoulder-height vertices (`z ≈ 1.4m`) stay centered at the prop instead of flying `±20m` off-camera after scaling:
+     `arm.matrix_local = Matrix.Translation(off) @ tilt @ rot_m @ Matrix.Scale(sc, 4) @ Matrix.Translation(-hand_pivot)`
+3. **Probe Bone Axes & Measure Evaluated Vertices (Never Guess):**
+   - Run a 2-second probe rotating 1 bone (`+30°` on `rx`/`ry`/`rz`) to confirm exact curl vs fan axes under your basis matrix.
+   - Check collision against the prop's exact local bounding box using **evaluated mesh vertices** (`obj.evaluated_get(depsgraph).to_mesh()`), grouped via `vertex_groups` (`weight > 0.35`), **not** `bone.tail` alone.
+   - Target **`penetrating_verts == 0`**, then render **front + left 3/4 + right 3/4** debug cameras (~10s total) to verify every fingertip pad and thumb clearance honestly via `read_file`.
+4. **Low-Sample EEVEE Skin Shading:**
+   - Keep `Subsurface Weight` low (`0.0–0.12`) at `8–16` samples to avoid speckled terminator noise on thin wrists; prefer wide soft `AREA` key/fill lights over hard `SPOT` rim lights.
+
+---
+
+## 7. Blender 5.x Compositor, Image Sequences & Selective Bloom
+
+- **2-View-Layer Selective Bloom:** Put realistic PBR environments/props in `PropsVL` (75mm shallow DoF, **zero bloom**) and solid beveled 3D typography or emissive tubes in `TextVL` (subtle Bloom via `CompositorNodeGlare` with Title Case `Type="Bloom"`, `Quality="High"`). Combine via `CompositorNodeAlphaOver` sockets `"Background"`, `"Foreground"`, `"Factor"` inside `scene.compositing_node_group`.
+- **Frame-Exact UI Image Sequences:** Always set `image_user.frame_offset = start_frame - 1` (alongside `frame_start` and `frame_duration`) so Blender maps scene frame `f` to `tex_<f>.png` without shifted/missing frame errors.
+- **Mesh Cut Fill:** Replace removed `bmesh.ops.bisect_plane(..., use_fill=True)` with `bmesh.ops.edgeloop_fill(bm, edges=[e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)])`.
+- **Clean Long-Render Logging:** Redirect per-frame Blender CLI stdout to a project-local log (`*> debug/render.log`) so background task logs stay small, then inspect the final encoded MP4 contact sheet + `ffprobe`/loudness/blackdetect.
