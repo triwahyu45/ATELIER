@@ -32,6 +32,7 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
 ---
 
 ## Core Workflows (`references/bpy-studio-and-physics.md`)
+- **Golden Starter**: [`templates/softbox_pbr_starter.py`](templates/softbox_pbr_starter.py) (Blender 5.x-safe softbox PBR + Bloom compositor starter).
 
 - **Persistent Virtual Studio Workbench**: Build once, swap only the hero prop collection per episode (`STUDIO-BENCH` moody studio or workshop pegboard).
 - **8-Stage Pure-Code World-Building (`01_model` -> `08_rain`)**: Zero-download procedural architecture, `Pillow` baked decals, layered dusk/practical lighting, `Principled Volume` god-rays, glossy simulated puddle sheets, hybrid `bpy` hero acting, & 24fps breakdown wipes.
