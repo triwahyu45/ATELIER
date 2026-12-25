@@ -120,3 +120,20 @@ Verified workflow for reusing local rigged `.glb` hands/sleeves holding props (p
 - **Frame-Exact UI Image Sequences:** Always set `image_user.frame_offset = start_frame - 1` (alongside `frame_start` and `frame_duration`) so Blender maps scene frame `f` to `tex_<f>.png` without shifted/missing frame errors.
 - **Mesh Cut Fill:** Replace removed `bmesh.ops.bisect_plane(..., use_fill=True)` with `bmesh.ops.edgeloop_fill(bm, edges=[e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)])`.
 - **Clean Long-Render Logging:** Redirect per-frame Blender CLI stdout to a project-local log (`*> debug/render.log`) so background task logs stay small, then inspect the final encoded MP4 contact sheet + `ffprobe`/loudness/blackdetect.
+
+---
+
+## 8. 10-Keyword Progressive Realism Ladder (Low-Poly -> Cinematic `bpy`)
+
+Distilled from `@jtmotion3d10` (`DhV598CD0CA`): use these 10 ordered keywords as both a prompting checklist and modular `bpy` pass order to upgrade any flat low-poly outdoor/architectural scene (e.g. a castle or landmark) into a cinematic render without missing a layer:
+
+1. **`NOISE DISPLACEMENT` (Terrain):** Replace flat ground planes with displaced hills/terraces (`Displace` + procedural `Noise`/fBm) and conform retaining walls/props to the sloped terrain.
+2. **`PROCEDURAL MODELING` (Hero Architecture):** Build hero structures piece-by-piece in `bpy` (battered masonry bases, multi-tier walls/mullions, curved layered roofs, trim/ornaments) instead of stacked primitive boxes.
+3. **`INSTANCED FOLIAGE` (Trees & Bushes):** Replace icosphere blobs with branching trunks + Geometry Nodes / shared-mesh instanced leaf/blossom clusters across multiple color species + low ground bushes along ledges.
+4. **`PBR MATERIALS` (Surface Realism):** Swap flat albedos for weathered `Principled BSDF` shaders (verdigris copper patina + roughness maps, metallic gold trims, dark lacquered wood, aged plaster, rough stone).
+5. **`SHADOW MAPPING` (Weight & Grounding):** Introduce directional sunlight casting crisp shadows and contact occlusion under eaves, canopies, and masonry before styling water/sky.
+6. **`WATER SHADER` (Reflective Moat/Pond):** Replace solid blue planes with a rippled reflective water shader (`IOR 1.333`, low roughness, subtle horizontal wave bump) mirroring walls, foliage, and sky.
+7. **`VOLUMETRIC LIGHT` (Mist & God Rays):** Add bounding `Principled Volume` haze (`Anisotropy ~0.65–0.78`) lit by an angled sun for diagonal crepuscular shafts and soft mid-ground mist.
+8. **`SKY LIGHTING` (Color Mood & Bounce):** Shift world sky/Nishita lighting from flat blue to golden-hour/pastel peach-pink sunset so global bounce light warms walls, foliage, and water reflections together.
+9. **`PARTICLE SYSTEMS` (Living Motion):** Scatter hundreds of drifting airborne particles (petals, snow, embers, dust) plus floating surface particles across water.
+10. **`BLOOM + COLOR GRADING` (Film Finish):** Apply `AgX`/Filmic view transform + Blender 5.x `CompositorNodeGlare` (`Type="Bloom"`) on highlights/gold ornaments and subtle color balance grading; optionally composite same-camera passes with vertical golden wipes for breakdown reels.
