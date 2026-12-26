@@ -39,6 +39,7 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
 - **10-Keyword Progressive Realism Ladder** (`references/bpy-studio-and-physics.md` §8): Escalate flat low-poly scenes step-by-step (`NOISE DISPLACEMENT` -> `PROCEDURAL MODELING` -> `INSTANCED FOLIAGE` -> `PBR MATERIALS` -> `SHADOW MAPPING` -> `WATER SHADER` -> `VOLUMETRIC LIGHT` -> `SKY LIGHTING` -> `PARTICLE SYSTEMS` -> `BLOOM + COLOR GRADING`) for photoreal outdoor worlds and breakdown reels.
 - **Physics-First `NumPy -> bpy` Keyframing**: Drive object transforms, joint rotations, and shader emissions from `Python/NumPy` simulation JSON at `24/30/60 fps`.
 - **Note-Synced 3D Instrument Visualizer** ([`references/note-synced-3d-instrument-visualizer.md`](references/note-synced-3d-instrument-visualizer.md)): Audio/MIDI note JSON → automated bow/string/key lighting, acoustic stop-length markers, 3-cam macro sweeps, & scrolling notation overlay (zero manual keyframes).
+- **Real-City OSM + Overture Maps → Blender Pipeline** ([`references/real-city-osm-overture-pipeline.md`](references/real-city-osm-overture-pipeline.md), [`templates/osm_city_height_helper.py`](templates/osm_city_height_helper.py)): `v01` OSM base → `v02` Overture blank-block fill (dedup + ODbL attribution) → `v03` photo-referenced procedural `bpy` landmarks + `9:16` corkboard split-strip presentation.
 - **Transparent / Pass Handoff**: Render `RGBA` PNG sequences (`film_transparent = True`) or clean MP4 plates for 2D HUD overlay in Remotion/FFmpeg.
 
 ---
