@@ -44,6 +44,11 @@ Code-driven photorealistic 3D rendering studio using Blender `bpy` in headless C
 
 ---
 
+## Example Prompt → Output
+
+- *Prompt:* "Render a 3-second softbox PBR turntable of `housing.glb` in Blender 5.0."
+- *Output:* Copied `templates/softbox_pbr_starter.py` scene script, inspected 2 preview PNGs (`--preview`), full render log in `debug/render.log`, and contact-sheet-verified MP4.
+
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
 Before running any full multi-frame animation render:
