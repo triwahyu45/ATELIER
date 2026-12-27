@@ -141,3 +141,12 @@ Distilled from `@jtmotion3d10` (`DhV598CD0CA`): use these 10 ordered keywords as
 ### 12 Precision Realism Terms (Replace `"Make It Realistic"`, `@jdle.ai`)
 When authoring `bpy` shaders or directing prompts, name the exact pass instead of saying *"make it realistic"*:
 `Procedural Noise` (break flat surfaces) · `Normal Mapping` (fake cracks/relief via Bump/Normal) · `Roughness Map` (glossy paint vs matte dust) · `Ambient Occlusion` (darken wheel wells/crevices via AO node) · `Soft Shadows` (large Sun angle/Area light grounding) · `Subsurface Scattering` (warm backlight through flags/leaves/fabric) · `Planar Reflection` (mirror water/wet roads) · `Water Caustics` (animated Voronoi light patterns on shallow riverbeds) · `Fresnel Rim Light` (`Layer Weight -> Facing/Fresnel` silhouette glow) · `Volumetric Fog` (`Principled Volume` aerial depth) · `Emissive Bloom` (HDR glow on exhaust/lamps via `CompositorNodeGlare`) · `Filmic Tone Mapping` (`AgX` / Filmic view transform to rescue blown sunset skies).
+
+---
+
+## 9. Ready-Made 3D Robot Assets (OpenUSD & glTF -> Blender Video/Reels)
+
+Reuse verified external robot/environment assets for product explainers, cutaway reels, and sim-to-video showcases instead of modeling industrial arms/racks from scratch:
+
+- **[NVIDIA SimReady Central](https://huggingface.co/blog/nvidia/simready-central-assets-robotics-ai-factories)** (2,000+ free ungated OpenUSD assets — robot arms, grippers, warehouse racks, cooling gear with physical/collision metadata) and **[Isaac Sim 6.3.0 USD Assets](https://docs.isaacsim.omniverse.nvidia.com/6.3.0/assets/usd_assets_overview.html)** -> import in Blender 4.5+/5.x via `bpy.ops.wm.usd_import(filepath="robot.usd")`, check stage `metersPerUnit`/`upAxis` alignment, and swap/tune PBR roughness & rim lights for `STUDIO-BENCH` renders.
+- **[Sloyd Free 3D Robot Models](https://www.sloyd.ai/free-3d-models/tag/robot)** (lightweight visual robot meshes, `.glb`/`.gltf`) -> import via `bpy.ops.import_scene.gltf(filepath="robot.glb")`; **visual-only** (check license per asset, and hand off to `FORGE`/`TITAN` to author collision/mass/inertia before physics simulation).
