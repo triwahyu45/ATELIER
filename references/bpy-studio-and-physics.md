@@ -142,6 +142,8 @@ Distilled from `@jtmotion3d10` (`DhV598CD0CA`): use these 10 ordered keywords as
 When authoring `bpy` shaders or directing prompts, name the exact pass instead of saying *"make it realistic"*:
 `Procedural Noise` (break flat surfaces) · `Normal Mapping` (fake cracks/relief via Bump/Normal) · `Roughness Map` (glossy paint vs matte dust) · `Ambient Occlusion` (darken wheel wells/crevices via AO node) · `Soft Shadows` (large Sun angle/Area light grounding) · `Subsurface Scattering` (warm backlight through flags/leaves/fabric) · `Planar Reflection` (mirror water/wet roads) · `Water Caustics` (animated Voronoi light patterns on shallow riverbeds) · `Fresnel Rim Light` (`Layer Weight -> Facing/Fresnel` silhouette glow) · `Volumetric Fog` (`Principled Volume` aerial depth) · `Emissive Bloom` (HDR glow on exhaust/lamps via `CompositorNodeGlare`) · `Filmic Tone Mapping` (`AgX` / Filmic view transform to rescue blown sunset skies).
 
+*(Real-world urban game/scene extras — `Skeletal Animation`, `Camera Projection` onto low-poly proxy boxes, `Light Baking` lightmaps, `Alpha Cutout` foliage, and 3-frame `Sprite Animation` crowds — are cataloged in `PRISM` `references/procedural-3d-nature-and-wipe.md` §3.)*
+
 ---
 
 ## 9. Ready-Made 3D Robot Assets (OpenUSD & glTF -> Blender Video/Reels)
