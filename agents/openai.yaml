@@ -1,0 +1,4 @@
+interface:
+  display_name: "ATELIER"
+  short_description: "Create Blender scenes, animations, and rendered assets."
+  brand_color: "#8B5CF6"
