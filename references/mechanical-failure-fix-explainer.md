@@ -53,3 +53,10 @@ Keep material assignment strictly disciplined across the entire video:
 - **Single-word bold white uppercase pop captions** with crisp dark outline placed in the lower-third center (`WHOLE`, `BOLT`, `SWAP`, `TURN`, `STRAIGHT`) — never cover the hero joint with multi-line paragraphs.
 - **Camera rule:** alternate tight macro shots on the active pivot (`50–85 mm`) with high 3/4 establishing shots showing the full floor arc trace (`28–35 mm`).
 - **Trajectory helper:** generate exact Ackermann inner/outer steering angles, ICR points, and parallel-steering scrub error JSON via [`templates/ackermann_kinematics_check.py`](../templates/ackermann_kinematics_check.py) before keyframing Blender `bpy` rigs.
+
+---
+
+## 5. Dark-Mat Exploded Assembly Variant (Precision Hardware Showcase)
+For zero-dialogue precision mechanism reels (e.g. capstan drives, cycloidal reducers, swerve pods):
+- **Stage & Palette:** matte charcoal drafting grid floor (`#141517`) with soft top key light; color-code roles cleanly — dark slate housing plates, matte sage/olive drum/rotor, anodized orange moving pinion sleeve/tensioner, brushed steel motor & bearings.
+- **Assembly Beat Sequence:** hold assembled hero → vertical Z-explode with aligned fastener/bearing stack → macro hero of pinion/cable wraps → bottom-up assembly cuts (motor + pinion sleeve → lower bearing plate → drum + cable wrap → exposed top tensioner pocket → upper clamp plate + corner bolts) → final turntable lock.
