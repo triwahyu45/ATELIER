@@ -63,3 +63,18 @@ Reusable production reference synthesized for 30 fps 9:16 / 16:9 hard-surface ha
   - `scene.use_nodes` / `scene.node_tree` throws `AttributeError` in Blender 5.3.1 — always use `scene.compositing_node_group` (or apply subtle bloom/contrast in FFmpeg post).
   - For animated metallic sheen sweeps in SVG logo overlays (`render_logo_alpha.py`), **never put `transform` on the element carrying `clip-path`** (the clip mask drags across the entire canvas as a ghost stripe). Put `clip-path` on a **fixed parent `<g>`** and animate only the inner `<rect>`, rendered to transparent `libvpx-vp9` (`yuva420p`) so the logo lives naturally inside the studio garage and dissolves back to `Frame 1` (`LOOP_SEAM_MAD < 0.1/255`).
   - Keep SFX strictly hardware-mechanical (`Klick`, camera shutter crunch, `Gun Clock`, `gate_slam`, `impact_boom`, low-pass underwater sweeps) — avoid cheesy UI notification chimes (`chime_ok`).
+
+## 8. Live-Action-to-Blender Showroom Match-Cut & Infinite Loop (`@cameron_robotics` DNA)
+Distilled from `@cameron_robotics` (`DhqjWisADGx`, 2027-01-01, `22.3s` `1080×1920` `30fps`). Anti-hyper-edit alternative to HUD/glitch reveals: **zero white beat flashes, zero HUD overlays, zero halftone/glitch clutter** — relies purely on a raw tactile retention hook, physical-to-CGI match-cut, luxury architectural showroom lighting, clean beat hard-cuts, and an infinite loop.
+
+### 4-Stage Structure (`22s` 9:16 Reels)
+1. **Lo-Fi Tactile Hook (`0.0–14.8s`):** Raw handheld top-down live-action clip (e.g., plain printed checklist + chisel marker in crisp diagonal sunlight) building irony/tension via selective strikethroughs before checking the final robotics goal intact.
+2. **Physical-to-CGI Match-Cut (`14.77–15.00s`):** Capture/scan the finished sheet as the `Base Color` UV texture on a `0.216 × 0.279 m` 3D plane (`Roughness = 0.85`, `Specular = 0.25`) with matched diagonal sunlight shadow. Bridge the live-action tail to Blender's motion-blurred pull-back opening (`~28–35mm` vertical FOV, `motion_blur_shutter = 0.5`) via a `0.18s` FFmpeg `xfade=transition=fade`.
+3. **Luxury Architectural Showroom + Clean Beat Hard-Cuts (`14.8–20.9s`, `~0.8s/shot`):**
+   - **Set Materials & Mood:** Piano-black mirror desk (`Base Color = (0.008, 0.008, 0.008)`, `Roughness = 0.03`, `Coat Weight = 1.0`), arrayed walnut vertical wood-slat wall with warm `3000K` recessed `AREA` strips, cool blue-indigo night skyline window + additive fireworks video plate, and red-orange neon wall sign (`#FF3310`, `Emission = 18.0`, Compositor `FOG_GLOW`).
+   - **6 Clean Beat Hard-Cuts (Continuous Camera Motion):** (1) wide establishing reveal → (2) team-plate close-up with **out-of-focus foreground prop drop** (`bmesh` ball passing near lens for bokeh parallax) → (3) low front intake/roller orbit → (4) `90°` overhead top-down spinning turret → (5) shallow-DoF (`f/2.8`) CNC gear/flywheel macro → (6) 3/4 hero chassis shot.
+4. **Neon Digit Morph & Infinite Loop Dive (`21.0–22.3s`):** Return to exact wide establishing shot; cross-fade overlapping 4th neon digit `Emission` (`18.0 → 0` and `0 → 18.0` over `4` frames, e.g., `2026 → 2027`). Rapidly pitch camera downward into the 3D paper plane with heavy motion blur and blend `0.20–0.25s` straight into Frame `0` of the live-action clip so Reels auto-loop seals seamlessly.
+
+### Minimal Overlay & Safe-Zone Discipline
+- Keep hero robot, neon sign, and paper prop inside `y = 20%–82%` on `1080×1920`.
+- Allow at most **1** subtle low-opacity bottom credit (`~18px`, `white@0.45` at `y ≈ 86%` via FFmpeg `drawtext`) — zero HUD clutter.
